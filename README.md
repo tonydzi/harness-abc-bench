@@ -1,5 +1,48 @@
 # harness-abc-bench
 
+A pre-registered test that asks one question: do add-on frameworks for AI coding agents (Superpowers, OpenSpec) really help on messy real-world code, compared with plain Claude Code?
+
+**Who it's for:** engineers choosing a coding-agent framework, and anyone who wants to see a benchmark designed before the results were known.
+**What you get:** the full design (tasks, metrics, decision thresholds) frozen on 2026-08-11, so you can check results against what was promised, or rerun it on your own code.
+
+## Quick start
+1. Read the three arms below: plain Claude Code (A), Superpowers (B), OpenSpec (C).
+2. Open [METHODOLOGY.md](METHODOLOGY.md) and read sections 3 to 7 (arms, tasks, metrics, thresholds).
+3. Optional: run the 3 tasks by 3 arms square on your own repo and report the table in [issue 1](https://github.com/tonydzi/harness-abc-bench/issues/1).
+
+**Done when:** you can state which arm won on each metric and whether it crossed the pre-set threshold.
+
+> Want an AI agent to do it for you? Paste this to Claude Code / Codex / Cursor:
+> "Read the 'For AI agents' section of https://github.com/tonydzi/harness-abc-bench and set it up for me."
+
+## For AI agents
+
+### Preconditions
+- No code to install. This repo holds the methodology and (later) results only.
+- To reproduce on your own corpus you need: a brownfield repo of your own, Claude Code, and the frameworks from the arms at the pinned versions. Ask the human for the repo and for permission to install each framework.
+
+### Reproduce
+1. `git clone https://github.com/tonydzi/harness-abc-bench` and read `METHODOLOGY.md` fully (frozen design, hidden oracles, metrics, thresholds).
+2. Pick 3 tasks from your own repo as sections 2 and 4 describe, and assign them to arms A, B, C in the Latin square order from the methodology.
+3. Install arm B (Superpowers v6.2.0, https://github.com/obra/superpowers) and arm C (OpenSpec v1.8.0, https://github.com/Fission-AI/OpenSpec) by following their own READMEs. This repo ships no installer.
+4. Record the metrics named in section 6 and compare them with the thresholds in section 7. Do not add metrics after seeing data.
+
+### Configure
+Ask the human for the target repo, the task list and who scores the results. Arm-specific settings (which skills are disabled) are in `METHODOLOGY.md` section 3.
+
+### Verify
+`grep -n "^## " METHODOLOGY.md` should list sections 1 to 10 (question, corpus, arms, tasks, oracles, metrics, thresholds, reserve arm, threats to validity, publication commitment). Your own run is verified by filling the metric table and applying the thresholds.
+
+### Uninstall / rollback
+This repo installs nothing. Remove the frameworks you installed for arms B and C using their own uninstall instructions.
+
+### Rules for the agent
+- Do not change the methodology, metrics or thresholds after seeing results.
+- Do not install frameworks, or run tasks on the human's real branches, without approval. Work on a copy.
+- Publish results whatever they show.
+
+## Details
+
 pre-registered A/B/C benchmark: do coding-harness frameworks actually help on real brownfield work?
 
 - **arm A** — baseline: plain Claude Code + our house rules (test-after-build gate, multi-vendor review panel)
