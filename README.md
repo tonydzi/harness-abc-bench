@@ -3,14 +3,14 @@
 A pre-registered test that asks one question: do add-on frameworks for AI coding agents (Superpowers, OpenSpec) really help on messy real-world code, compared with plain Claude Code?
 
 **Who it's for:** engineers choosing a coding-agent framework, and anyone who wants to see a benchmark designed before the results were known.
-**What you get:** the full design (tasks, metrics, decision thresholds) frozen on 2026-08-11, so you can check results against what was promised, or rerun it on your own code.
+**What you get:** the full design (tasks, metrics, decision thresholds) frozen on 2026-08-11, so you can check results against what was promised, or rerun it on your own code. Status honestly: as of 2026-11-14 this repo contains the design only; no results table has been committed yet, so there is no winner to read here.
 
 ## Quick start
 1. Read the three arms below: plain Claude Code (A), Superpowers (B), OpenSpec (C).
 2. Open [METHODOLOGY.md](METHODOLOGY.md) and read sections 3 to 7 (arms, tasks, metrics, thresholds).
 3. Optional: run the 3 tasks by 3 arms square on your own repo and report the table in [issue 1](https://github.com/tonydzi/harness-abc-bench/issues/1).
 
-**Done when:** you can state which arm won on each metric and whether it crossed the pre-set threshold.
+**Done when:** you can say, in your own words, what arms A, B and C are, which six metrics are scored, and what makes an arm "adopted" (beats the baseline on at least 2 of the first 5 metrics, without costing more than 1.5 times the tokens). If you also ran the experiment on your own code: you can state which arm won each metric and whether it crossed that threshold.
 
 > Want an AI agent to do it for you? Paste this to Claude Code / Codex / Cursor:
 > "Read the 'For AI agents' section of https://github.com/tonydzi/harness-abc-bench and set it up for me."
@@ -18,7 +18,7 @@ A pre-registered test that asks one question: do add-on frameworks for AI coding
 ## For AI agents
 
 ### Preconditions
-- No code to install. This repo holds the methodology and (later) results only.
+- No code to install. This repo holds the methodology only; no results have been committed yet. If the human asks "who won", the honest answer from this repo is: not published.
 - To reproduce on your own corpus you need: a brownfield repo of your own, Claude Code, and the frameworks from the arms at the pinned versions. Ask the human for the repo and for permission to install each framework.
 
 ### Reproduce
@@ -31,7 +31,7 @@ A pre-registered test that asks one question: do add-on frameworks for AI coding
 Ask the human for the target repo, the task list and who scores the results. Arm-specific settings (which skills are disabled) are in `METHODOLOGY.md` section 3.
 
 ### Verify
-`grep -n "^## " METHODOLOGY.md` should list sections 1 to 10 (question, corpus, arms, tasks, oracles, metrics, thresholds, reserve arm, threats to validity, publication commitment). Your own run is verified by filling the metric table and applying the thresholds.
+`grep -n "^## " METHODOLOGY.md` (PowerShell: `Select-String -Pattern '^## ' METHODOLOGY.md`) should list sections 1 to 10 (question, corpus, arms, tasks, oracles, metrics, thresholds, reserve arm, threats to validity, publication commitment). That only proves you cloned the whole design file; it says nothing about any result. To verify a reproduction, check three things: every one of the 6 metrics in section 6 has a number for every one of the 9 runs (3 tasks by 3 arms); the hidden oracles from section 5 were written before the first run and kept outside the arm worktrees; and the adopt / auto-reject rule from section 7 was applied to the table without changing it. A table with a missing cell is not a result.
 
 ### Uninstall / rollback
 This repo installs nothing. Remove the frameworks you installed for arms B and C using their own uninstall instructions.
