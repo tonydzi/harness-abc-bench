@@ -7,12 +7,16 @@ ARMS = {"A", "B", "C"}
 text = pathlib.Path(__file__).resolve().parent.parent.joinpath("REPRODUCE.md").read_text(encoding="utf-8")
 
 rows = []
+labels = []
 for line in text.splitlines():
     m = re.match(r"^\|\s*(\d+)\s*\|\s*([A-C])\s*\|\s*([A-C])\s*\|\s*([A-C])\s*\|\s*$", line)
     if m:
+        labels.append(m.group(1))
         rows.append(list(m.groups()[1:]))
 
 errors = []
+if labels != ["1", "2", "3"]:
+    errors.append(f"task labels must be 1, 2, 3 once each, found {labels}")
 if len(rows) != 3:
     errors.append(f"expected 3 task rows, found {len(rows)}")
 for i, row in enumerate(rows, 1):
