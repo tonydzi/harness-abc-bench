@@ -23,7 +23,7 @@ A pre-registered test that asks one question: do add-on frameworks for AI coding
 
 ### Reproduce
 1. `git clone https://github.com/tonydzi/harness-abc-bench` and read `METHODOLOGY.md` fully (frozen design, hidden oracles, metrics, thresholds).
-2. Pick 3 tasks from your own repo as sections 2 and 4 describe, and assign them to arms A, B, C in the Latin square order from the methodology.
+2. Pick 3 tasks from your own repo as sections 2 and 4 describe, and assign them to arms A, B, C in the Latin square order given in [REPRODUCE.md](REPRODUCE.md) (the methodology names the ordering but does not state it).
 3. Install arm B (Superpowers v6.2.0, https://github.com/obra/superpowers) and arm C (OpenSpec v1.8.0, https://github.com/Fission-AI/OpenSpec) by following their own READMEs. This repo ships no installer.
 4. Record the metrics named in section 6 and compare them with the thresholds in section 7. Do not add metrics after seeing data.
 
