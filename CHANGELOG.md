@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `tools/keep_rate.py` measures metric 2 (7-day keep rate) as the survival of the exact base-to-first-done added-line cohort, with reverse blame. Thanks @JoanAbad82 (#6, closes #3).
+
 ## v0.1.1 - 2026-12-05
 
 - MIT `LICENSE` added.
