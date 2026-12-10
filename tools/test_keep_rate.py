@@ -167,6 +167,27 @@ class KeepRateTests(unittest.TestCase):
         at = self.snapshot({"fixture.txt": b"preface-1\npreface-2\nnew-A\nnew-B\n"}, first)
         self.check(first, at, 2, 2)
 
+    def test_shallow_repository_rejected(self):
+        first = self.snapshot({"fixture.txt": b"original\nnew\n"}, self.base)
+        git(self.repo, "update-ref", "refs/heads/shallow-fixture", first)
+        with tempfile.TemporaryDirectory() as tmp:
+            shallow = Path(tmp) / "shallow"
+            # A file URI forces a real shallow clone even from a local fixture.
+            git(self.repo, "clone", "--quiet", "--depth", "1", "--branch",
+                "shallow-fixture", self.repo.as_uri(), str(shallow))
+            self.assertEqual(git(shallow, "rev-parse", "--is-shallow-repository").strip(),
+                             b"true")
+            self.assertEqual(git(shallow, "rev-parse", "HEAD").strip(), first.encode())
+            # All refs resolve even in the shallow clone: only the guard should reject it.
+            run = subprocess.run(
+                [sys.executable, str(SCRIPT), "--repo", str(shallow),
+                 "--base", "HEAD", "--first-done", "HEAD", "--at", "HEAD", "--json"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(run.returncode, 1, run.stderr)
+            self.assertEqual(run.stdout, "")
+            self.assertIn("complete (non-shallow) repository is required", run.stderr)
+
     def test_invalid_ref(self):
         run = self.cli("not-a-real-ref", self.base, "--json")
         self.assertNotEqual(run.returncode, 0)
